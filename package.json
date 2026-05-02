@@ -1,0 +1,35 @@
+{
+  "name": "@baltamatica-actions/common-utils",
+  "version": "0.1.0",
+  "description": "Shared utilities for Baltamatica GitHub Actions.",
+  "license": "MIT",
+  "author": "Baltamatica",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "vitest run src",
+    "lint": "eslint . --ext .ts"
+  },
+  "dependencies": {
+    "@actions/exec": "^1.1.1",
+    "@actions/io": "^1.1.3",
+    "@actions/tool-cache": "^2.0.1",
+    "string-argv": "^0.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}
